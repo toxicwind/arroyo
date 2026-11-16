@@ -24,13 +24,13 @@ const PORT = Number(process.env.VANS_TAAS_PORT ?? 25243);
 const BOTFATHER = "botfather"; // lowercase username for GramJS
 // Telegram's OFFICIAL BotFather user id. driveBotFather trusts ONLY
 // token replies from this sender — squatter lookalikes ("migrate to our
-// channel" scams) must never yield estate credentials. 2026-10-28.
+// channel" scams) must never yield Pens credentials. 2026-10-28.
 const OFFICIAL_BOTFATHER_ID = 93372553;
 
-// --- keyring (env emitter; stdin-path set) — NO pipes into secretsmith ---
+// --- keyring (env emitter; stdin-path set) — NO pipes into kryptos ---
 function keyring(): Record<string, string> {
 	const { execSync } = require("node:child_process") as typeof import("node:child_process");
-	const out = execSync("secretsmith env", { encoding: "utf8", timeout: 30_000, env: cleanEnv() });
+	const out = execSync("kryptos env", { encoding: "utf8", timeout: 30_000, env: cleanEnv() });
 	const keys: Record<string, string> = {};
 	for (const m of out.matchAll(/^([A-Z_0-9]+)='(.*)'$/gm)) keys[m[1]!] = m[2]!;
 	return keys;
@@ -46,7 +46,7 @@ function cleanEnv(): Record<string, string> {
 function keyringSet(label: string, secret: string): boolean {
 	try {
 		const { execFileSync } = require("node:child_process") as typeof import("node:child_process");
-		execFileSync("secretsmith", ["set", "--label", label], {
+		execFileSync("kryptos", ["set", "--label", label], {
 			input: secret,
 			encoding: "utf8",
 			timeout: 30_000,

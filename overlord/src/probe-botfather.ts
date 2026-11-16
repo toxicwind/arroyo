@@ -3,7 +3,7 @@ import { Api, TelegramClient } from "telegram";
 import { StringSession } from "telegram/sessions";
 const { execSync } = require("node:child_process");
 function keyring(): Record<string,string> {
-  const out = execSync("secretsmith env", { encoding: "utf8", timeout: 30000 });
+  const out = execSync("kryptos env", { encoding: "utf8", timeout: 30000 });
   const k: Record<string,string> = {};
   for (const m of out.matchAll(/^([A-Z_0-9]+)='(.*)'$/gm)) k[m[1]!] = m[2]!;
   return k;

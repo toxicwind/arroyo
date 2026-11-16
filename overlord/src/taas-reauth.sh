@@ -14,7 +14,7 @@
 #   account, peer id 777000 (username "telegram"; the "Verified / Service
 #   notifications" chat). Deep-link to it: tg://resolve?domain=telegram
 #
-# ACCOUNT IDENTITY (verified from Nagram Settings, 2026-11-02): the estate
+# ACCOUNT IDENTITY (verified from Nagram Settings, 2026-11-02): the Pens
 #   Nagram account that receives the codes is @puppertrix / "Pup Trix"
 #   (phone 13036673831 = TaaS keyring YOTE_TELEGRAM_PHONE). Codes for THIS
 #   phone land in the service chat of THIS account.

@@ -2,7 +2,7 @@
 /**
  * botfather.ts — autonomous bun botfather lane (max-plan Phase 3.10).
  *
- * Manages MULTIPLE Telegram bots from the secretsmith keyring via the Bot
+ * Manages MULTIPLE Telegram bots from the kryptos keyring via the Bot
  * API (HTTP, no MTProto session needed for bot-account operations). Pure Bun,
  * zero new npm deps. Reads every `*_TELEGRAM_BOT_TOKEN` key that matches the
  * Telegram bot-token shape (`<digits>:<token-characters>`), de-duplicates,
@@ -22,7 +22,7 @@ import { execSync } from "node:child_process";
 const TOKEN_RE = new RegExp(process.env.BOTFATHER_TOKEN_REGEX ?? ".*TELEGRAM_BOT_TOKEN");
 
 function keyring(): Record<string, string> {
-  const out = execSync("secretsmith env", { encoding: "utf8", timeout: 30000 });
+  const out = execSync("kryptos env", { encoding: "utf8", timeout: 30000 });
   const k: Record<string, string> = {};
   for (const m of out.matchAll(/^([A-Z_0-9]+)='(.*)'$/gm)) k[m[1]!] = m[2]!;
   return k;

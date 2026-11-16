@@ -1,7 +1,7 @@
 # arroyo/overlord
 
-Telegram-as-a-Service (TaaS) overlord on yote. Owns the estate's MTProto user
-session: rig/agent bots are created via @BotFather under the estate account.
+Telegram-as-a-Service (TaaS) overlord on yote. Owns the Pens's MTProto user
+session: rig/agent bots are created via @BotFather under the Pens account.
 
 ## Surfaces
 - HTTP API on `:25243` (loopback): `/telegram/status`, `/telegram/login`,
@@ -13,7 +13,7 @@ session: rig/agent bots are created via @BotFather under the estate account.
 
 ## Session re-auth (when `/telegram/status` → `ok:false`)
 The login code does NOT arrive as SMS or notification — it lands inside the
-Nagram fork (`nu.gpu.nagram`) on the estate Pixel, in the Telegram
+Nagram fork (`nu.gpu.nagram`) on the Pens Pixel, in the Telegram
 service-notifications chat (peer **777000**, username `telegram`). The account
 that receives codes is **@puppertrix / "Pup Trix"** (13036673831).
 

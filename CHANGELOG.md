@@ -11,7 +11,7 @@ Auto-backfilled from git history 2026-11-02 (real commits only).
 - chore(eidos): apply bun-scaffold bunfig + infra drop-in env (qdrant/hindsight/kafka/redis) — eidos is the pare (5bcb3df)
 
 ## 2026-10-28
-- chore: envrc plumbing (sources estate env + local dotenv, no secrets) (7471776)
+- chore: envrc plumbing (sources Pens env + local dotenv, no secrets) (7471776)
 - feat(overlord): TaaS — autonomous BotFather /newbot via MTProto (taas.ts + probe), official-botfather-id guard (fffb7d7)
 
 ## 2026-10-16
