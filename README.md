@@ -2,7 +2,7 @@
 
 Umbrella for overlord · coyote · discord · mcp under ranch.
 
-- **Host machine** stays **yote** (awrawr-pc).
+- **Host machine** stays **yote** (pens).
 - **Product** rename: yote → coyote (Bun path).
 - Env: `ARROYO_*` preferred; keep `YOTE_*` aliases until cutover.
 - MCP shim → gatehouse (typically `:25127`). Do not bind `:25204`.

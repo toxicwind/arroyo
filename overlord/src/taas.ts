@@ -137,7 +137,7 @@ async function driveBotFather(req: NewBotRequest): Promise<{ ok: boolean; token?
 }
 
 const server = serve({
-	hostname: "0.0.0.0",
+	hostname: "127.0.0.1",
 	port: PORT,
 	async fetch(request) {
 		const url = new URL(request.url);
