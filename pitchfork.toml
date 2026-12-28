@@ -1,0 +1,12 @@
+[daemons.taas-telegram]
+# No placeholder env: taas.ts bypasses kryptos when YOTE_TELEGRAM_* env is set (dev-hash/0 caused exit 1); it reads YOTE_TELEGRAM_API_ID/HASH/PHONE + TELEGRAM_USER_SESSION from kryptos itself.
+run = "exec /usr/local/bin/bun run overlord/src/taas.ts"
+auto = ["start"]
+descr = "Telegram-as-a-Service MTProto overlord :25243 thresher taas-telegram"
+dir = "/home/toxic/pens/hermes/product/arroyo"
+mise = false
+retry = true
+port = 25243
+ready_http = "http://127.0.0.1:25243/health"
+boot_start = true
+health_http = { url = "http://127.0.0.1:25243/health", interval = "30s", timeout = "5s", retries = 3 }
