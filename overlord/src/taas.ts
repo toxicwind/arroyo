@@ -29,11 +29,25 @@ const OFFICIAL_BOTFATHER_ID = 93372553;
 
 // --- keyring (env emitter; stdin-path set) — NO pipes into kryptos ---
 function keyring(): Record<string, string> {
-	const { execSync } = require("node:child_process") as typeof import("node:child_process");
-	const out = execSync("/home/toxic/.local/bin/kryptos env", { encoding: "utf8", timeout: 30_000, env: cleanEnv() });
-	const keys: Record<string, string> = {};
-	for (const m of out.matchAll(/^([A-Z_0-9]+)='(.*)'$/gm)) keys[m[1]!] = m[2]!;
-	return keys;
+	// Bypass kryptos when env vars are already set
+	const envKeys = ["YOTE_TELEGRAM_API_ID", "YOTE_TELEGRAM_API_HASH", "TELEGRAM_USER_SESSION", "TELEGRAM_API_ID", "TELEGRAM_API_HASH"];
+	const hasEnv = envKeys.some(k => process.env[k]);
+	if (hasEnv) {
+		const keys: Record<string, string> = {};
+		for (const k of Object.keys(process.env)) {
+			if (k.startsWith("YOTE_") || k.startsWith("TELEGRAM_")) keys[k] = process.env[k] ?? "";
+		}
+		return keys;
+	}
+	try {
+		const { execSync } = require("node:child_process") as typeof import("node:child_process");
+		const out = execSync("/home/toxic/.local/bin/kryptos env", { encoding: "utf8", timeout: 30_000, env: cleanEnv() });
+		const keys: Record<string, string> = {};
+		for (const m of out.matchAll(/^([A-Z_0-9]+)='(.*)'$/gm)) keys[m[1]!] = m[2]!;
+		return keys;
+	} catch {
+		return {};
+	}
 }
 function cleanEnv(): Record<string, string> {
 	const e: Record<string, string> = {};
